@@ -1,137 +1,650 @@
-Embered Tales v2 — Free Solo D&D 5e Browser App
-A complete solo tabletop RPG experience in a single HTML file. No install, no account, no subscription. Open it in your browser and play.
+# Embered Tales v2
 
-The Oracle (AI Dungeon Master)
-Multi-provider AI support — works with Anthropic (Claude), OpenAI (GPT-4o), Google Gemini, and Groq (free tier available)
-Offline fallback — a built-in procedural narrator runs without any API key so you can always play
-Living context — the DM remembers your campaign through an automatic summarization system that compresses old sessions into a running memory, preventing context overflow on long campaigns
-Auto roll resolution — when the DM asks for a check, roll it and the result is instantly sent back so the DM responds without any extra steps
-Tone & creativity controls — set creativity from Grounded to Wild & Surprising; tone from Grim Dark to High Adventure; combat frequency from Rare to Relentless
-Character Creation
-Full D&D 5e mechanics — ability scores via 4d6 drop lowest or standard array, racial ASI bonuses applied automatically
-10 classes — Fighter, Rogue, Wizard, Cleric, Ranger, Paladin, Bard, Druid, Monk, Warlock — each with hit dice, saving throw proficiencies, armor/weapon proficiencies, and Level 1 features
-12+ backgrounds — each with skill proficiencies, languages, equipment, and a background feature
-Racial traits — all PHB races with speed, trait features, and language grants
-Custom races, classes, backgrounds, and tones — define your own and they merge with the built-ins
-Language picker — shows exactly how many language slots your race and background give you, with a pill-selector for standard D&D languages
-Skill proficiency picker — class-limited choices shown with checkboxes; background skills auto-applied
-Starting equipment picker — class option groups (e.g. chain mail vs leather + longbow), background keepsake items, and up to 3 personal custom items
-Personality, ideals, bonds, flaws fields
-AI-generated portrait — generate a character portrait at creation using your image provider of choice
-Backstory & Campaign Setup
-Campaign name and opening hook — full freeform backstory text
-Automatic backstory parsing — when the adventure begins, the AI reads your hook and automatically populates your NPC list (with correct relationships — ally, hostile, deceased), World Codex lore entries, and starting inventory items from named characters and objects in your backstory
-Re-parse backstory at any time via the Manual Actions menu
-The Game Screen
-Split-pane layout — scrolling narrative log on the left, tabbed sidebar on the right
-Edit & resend — edit any of your own messages and resend; the DM replies to the revised version
-Edit DM narration — correct or adjust any DM reply in-place
-Delete any message — player, DM, or system entries
-Auto NPC & item detection — when the DM narrates you meeting someone or receiving something, it's automatically added to your NPC list and inventory
-AI state updates — the DM can update quests, NPCs, gold, HP, XP, conditions, and map locations automatically through a hidden JSON block in its reply
-Manual Actions (🛠 Button)
-Take direct control without breaking immersion — every action notifies the DM so the story stays consistent:
+### Free Solo D&D 5e Browser RPG
 
-Add / remove NPCs (with name, role, relationship)
-Add / remove inventory items
-Add / remove quests
-Add lore entries to the World Codex
-Apply healing or damage to HP
-Re-parse backstory NPCs & lore
-Character Sheet (Live)
-All 6 ability scores with modifiers
-Saving throws with proficiency marks
-Full skill list with modifiers, proficiency dots, and expertise double-proficiency
-Passive Perception, Passive Insight, Passive Investigation
-Senses block — Darkvision and other racial senses
-HP bar with current / max / temp HP, hit dice tracking
-Conditions display (Poisoned, Frightened, etc.)
-AC, Speed, Initiative, Proficiency Bonus
-Class features and racial traits fully listed
-Languages and tool proficiencies
-Guild memberships
-XP tracker — milestone or XP-based, with level indicator
-Inventory (Pack)
-Equipped / unequipped split — clearly separated sections
-Colored type badges — weapon, armor, tool, magic, consumable, misc
-Quantity tracking with + / − buttons
-Per-item art generation — ✦ Art button on every item opens a prompt editor; generate custom art for any item
-Assign art from gallery — pick any previously generated image and assign it to an item
-Item thumbnails displayed inline once art exists
-Gold tracking with quick adjustment
-NPC Roster
-Relationship tags — Ally, Neutral, Hostile, Deceased (with correct styling per tag)
-NPC portrait — click ✦ Art to open a prompt editor pre-filled with the NPC's name, role, and notes; edit before generating
-Assign existing gallery art to any NPC
-Portrait thumbnails shown inline
-Notes field per NPC for secrets, motivations, history
-Deceased NPCs shown with subdued styling (perfect for backstory characters like dead relatives)
-Quest Journal
-Active / Completed / Failed status per quest
-Add, update, and delete quests
-AI updates quest status automatically from narration
-World Codex (Lore)
-Collects location descriptions, historical events, factions, legends
-Auto-populated from AI narration and backstory parsing
-Deletable entries
-Feeds back into the DM's system prompt so the world stays consistent
-Dice System
-Die tray with d4, d6, d8, d10, d12, d20, d100
-Advantage / Disadvantage rolls
-Custom roll syntax — /roll 3d8+2, /roll advantage
-Ability check shortcuts — click any ability for a quick roll with your modifier
-Critical / Fumble detection with visual effects
-Roll log — recent rolls fed into the DM's system prompt so results are honoured
-Combat Tracker
-Initiative order tracking with auto-sort
-HP and AC per combatant, damage and healing buttons
-Conditions per combatant
-Death saves — three successes/failures, natural 20 revives at 1 HP, natural 1 counts double
-Enemy attack roller built in
-Add combatants mid-combat
-Generate a monster from the Forge and add directly to combat
-End combat sends a context message to the DM
-World Map
-Interactive SVG map — pan (drag), zoom (scroll wheel or buttons), reset view
-Click to place locations — name and type any spot
-Travel to locations — clicking a node travels there and triggers a DM narration
-Fog of war — undiscovered locations shown as dashed mystery nodes, revealed on travel
-Auto-generated region or dungeon maps — AI names and describes locations based on your specific campaign backstory, lore, NPCs, world type, and tone; the first location is inferred from your backstory starting point
-Manage places — remove any location; connections update automatically
-The Forge (Generator)
-6 generator types — NPC, Building, Area/Settlement, Item, Monster, Quest
-Additional context field — paste extra detail before generating (e.g. "lives in the Thornwood, connected to the missing merchant")
-Edit generated results — every field is editable before saving to campaign
-Save to campaign — one click adds generated content to NPCs, inventory, Codex, Bestiary, or quest journal
-Art generation for any result — with a pre-filled prompt you can edit
-Monster → Combat — send any generated monster directly into the combat tracker
-Reroll any result with one click
-Image Generation
-4 image providers — OpenAI (DALL-E 3), Google Gemini / Imagen, Pollinations.ai (free, no key needed), Custom Stable Diffusion endpoint (A1111 compatible)
-8 art styles — Dark Fantasy, High Fantasy, Oil Painting, Realistic, Anime, Pixel Art, 3D Miniature (Painted), 3D Miniature (Unpainted/Grey Resin)
-Scene art — paint the current scene from the last DM narration
-Character portrait — at creation or in-game from the sheet
-NPC portraits — with custom editable prompt
-Item art — with custom editable prompt
-Forge art — for any generated NPC, building, area, item, or monster
-Gallery — all generated art stored in IndexedDB, persists across sessions
-Assign any gallery image to any NPC or item
-Download images individually from the gallery
-Save & Load
-Multiple campaign slots in LocalStorage — create and juggle different campaigns
-Auto-save on every action, save on unload
-JSON export — full campaign state as a portable .json file
-JSON import — restore any exported campaign
-Chronicle export — exports the full play log as a formatted Markdown file for sharing or archiving
-Character Export & Import
-Export character sheet — generates a formatted .md file including: character stats, skills, saving throws, features, languages, equipment (class gear, background equipment, chosen options, personal items), personality, campaign name, and opening hook
-Embedded JSON in the export for perfect lossless reimport
-Import character — load a previously exported sheet back into character creation; all fields, gear choices, campaign name, and hook are restored
-Technical
-Zero dependencies — one self-contained HTML file, ~1,700 lines
-No server, no account, no install — open in any modern browser
-Works offline — offline narrator + full UI with no internet
-LocalStorage + IndexedDB — campaigns and images persist in the browser
-Mobile-friendly layout — responsive grid collapses for smaller screens
-Parchment aesthetic — handcrafted CSS with Cinzel/EB Garamond fonts, candlelight colour palette, animated die faces
-Free to use. Open the file, add an API key if you want a real AI DM, and play.
+A complete solo tabletop RPG experience in a single HTML file.
+
+No installation. No account. No subscriptions.
+
+Simply open the file in your browser and start playing.
+
+---
+
+## Features
+
+### AI Dungeon Master (The Oracle)
+
+Bring your adventures to life with an AI-powered Dungeon Master.
+
+#### Supported AI Providers
+
+* Anthropic Claude
+* OpenAI GPT
+* Google Gemini
+* Groq (free-tier compatible)
+
+#### Offline Play
+
+No API key? No problem.
+
+A built-in procedural narrator allows you to play completely offline.
+
+#### Living Campaign Memory
+
+Long campaigns stay coherent through an automatic summarization system that:
+
+* Compresses old sessions into persistent memory
+* Preserves important story details
+* Prevents context-window overflow
+
+#### Automatic Roll Resolution
+
+When the DM requests a check:
+
+1. Roll the dice
+2. Result is automatically sent to the DM
+3. Story continues instantly
+
+#### Campaign Controls
+
+Customize your experience:
+
+* **Creativity:** Grounded → Wild & Surprising
+* **Tone:** Grim Dark → High Adventure
+* **Combat Frequency:** Rare → Relentless
+
+---
+
+# Character Creation
+
+Create a complete D&D 5e character directly in the browser.
+
+### Core Mechanics
+
+* Standard Array support
+* 4d6 Drop Lowest rolling
+* Automatic racial ASI bonuses
+* Level 1 character generation
+
+### Classes
+
+* Fighter
+* Rogue
+* Wizard
+* Cleric
+* Ranger
+* Paladin
+* Bard
+* Druid
+* Monk
+* Warlock
+
+Each class includes:
+
+* Hit Dice
+* Saving Throw Proficiencies
+* Weapon Proficiencies
+* Armor Proficiencies
+* Level 1 Features
+
+### Backgrounds
+
+12+ backgrounds featuring:
+
+* Skill proficiencies
+* Languages
+* Equipment
+* Background features
+
+### Races
+
+All PHB races including:
+
+* Racial traits
+* Speed
+* Languages
+* Special features
+
+### Custom Content
+
+Create and use your own:
+
+* Races
+* Classes
+* Backgrounds
+* Campaign tones
+
+### Additional Character Features
+
+* Language picker
+* Skill proficiency selection
+* Starting equipment chooser
+* Personal items
+* Personality traits
+* Ideals
+* Bonds
+* Flaws
+
+### AI Portrait Generation
+
+Generate a character portrait during creation using any supported image provider.
+
+---
+
+# Campaign Setup
+
+Build your world before the adventure begins.
+
+### Campaign Information
+
+* Campaign name
+* Opening hook
+* Freeform backstory
+
+### Automatic Backstory Parsing
+
+The AI reads your backstory and automatically creates:
+
+* NPCs
+* Relationships
+* Inventory items
+* Lore entries
+* World Codex records
+
+Examples:
+
+* Allies
+* Enemies
+* Deceased relatives
+* Important artifacts
+* Locations
+
+You can re-parse your backstory at any time.
+
+---
+
+# The Game Screen
+
+A clean split-pane interface.
+
+### Narrative Panel
+
+* Scrollable story log
+* AI narration
+* Player actions
+
+### Sidebar Tabs
+
+Access:
+
+* Character Sheet
+* Inventory
+* NPCs
+* Quests
+* Codex
+* Combat
+* Map
+* Forge
+
+### Full Editing Support
+
+* Edit and resend player messages
+* Edit DM narration
+* Delete any message
+* Correct story details at any time
+
+### Automatic Detection
+
+The AI can automatically identify:
+
+* New NPCs
+* Inventory items
+* Quest updates
+* World lore
+
+### AI State Updates
+
+The DM can update:
+
+* HP
+* XP
+* Gold
+* Conditions
+* Quests
+* NPCs
+* Locations
+
+using hidden structured data embedded in responses.
+
+---
+
+# Manual Actions
+
+Take direct control without breaking immersion.
+
+### Manage NPCs
+
+* Add NPCs
+* Remove NPCs
+* Set relationships
+* Add notes
+
+### Manage Inventory
+
+* Add items
+* Remove items
+
+### Manage Quests
+
+* Add quests
+* Update quests
+* Remove quests
+
+### World Building
+
+* Add lore entries
+* Update codex information
+
+### Character Adjustments
+
+* Heal damage
+* Apply damage
+* Re-parse backstory
+
+All manual actions notify the DM so the story remains consistent.
+
+---
+
+# Character Sheet
+
+A live-updating D&D 5e sheet.
+
+Includes:
+
+* Ability scores
+* Ability modifiers
+* Saving throws
+* Skills
+* Expertise tracking
+* Passive Perception
+* Passive Insight
+* Passive Investigation
+* Senses
+* HP
+* Temporary HP
+* Hit Dice
+* Conditions
+* Armor Class
+* Initiative
+* Speed
+* Proficiency Bonus
+* Languages
+* Tool proficiencies
+* Guild memberships
+* XP tracking
+* Level progression
+* Class features
+* Racial traits
+
+---
+
+# Inventory (Pack)
+
+Track all possessions during your adventure.
+
+### Features
+
+* Equipped vs Unequipped items
+* Item categories
+* Quantity tracking
+* Gold tracking
+
+### Item Types
+
+* Weapons
+* Armor
+* Tools
+* Consumables
+* Magic Items
+* Miscellaneous
+
+### Item Art
+
+Every item supports:
+
+* AI-generated artwork
+* Custom prompts
+* Gallery assignment
+* Thumbnail previews
+
+---
+
+# NPC Roster
+
+Keep track of everyone you meet.
+
+### Relationship States
+
+* Ally
+* Neutral
+* Hostile
+* Deceased
+
+### NPC Features
+
+* Portrait generation
+* Editable notes
+* Relationship tracking
+* Secret and motivation storage
+* Gallery image assignment
+
+---
+
+# Quest Journal
+
+Track your progress.
+
+### Quest States
+
+* Active
+* Completed
+* Failed
+
+### Features
+
+* Add quests
+* Edit quests
+* Delete quests
+* Automatic AI updates
+
+---
+
+# World Codex
+
+Your campaign's encyclopedia.
+
+Stores:
+
+* Locations
+* Factions
+* Historical events
+* Legends
+* Organizations
+* World lore
+
+The Codex feeds directly back into the AI DM to maintain consistency.
+
+---
+
+# Dice System
+
+Fully integrated dice rolling.
+
+### Supported Dice
+
+* d4
+* d6
+* d8
+* d10
+* d12
+* d20
+* d100
+
+### Features
+
+* Advantage
+* Disadvantage
+* Custom syntax
+* Critical success detection
+* Critical failure detection
+* Roll history
+
+Examples:
+
+```text
+/roll d20
+/roll 3d8+2
+/roll advantage
+```
+
+---
+
+# Combat Tracker
+
+Run complete D&D encounters.
+
+### Features
+
+* Initiative tracking
+* Automatic sorting
+* HP management
+* AC tracking
+* Conditions
+* Death saves
+* Enemy attack roller
+* Mid-combat additions
+
+### Monster Integration
+
+Generate monsters in the Forge and send them directly into combat.
+
+---
+
+# World Map
+
+An interactive SVG campaign map.
+
+### Navigation
+
+* Drag to pan
+* Scroll to zoom
+* Reset view
+
+### Locations
+
+* Create custom locations
+* Connect locations
+* Travel between locations
+
+### Fog of War
+
+Unknown areas appear as mysterious nodes until discovered.
+
+### AI Map Generation
+
+The AI can generate:
+
+* Regions
+* Settlements
+* Dungeons
+* Landmarks
+
+based on your campaign world, lore, NPCs, and backstory.
+
+---
+
+# The Forge
+
+Generate campaign content instantly.
+
+### Generator Types
+
+* NPC
+* Building
+* Area / Settlement
+* Item
+* Monster
+* Quest
+
+### Features
+
+* Additional context prompts
+* Full editing before saving
+* One-click campaign integration
+* AI artwork generation
+* Reroll generation
+
+### Monster Integration
+
+Generated monsters can be sent directly to combat tracking.
+
+---
+
+# Image Generation
+
+Bring your campaign to life visually.
+
+### Supported Providers
+
+* OpenAI (DALL·E 3)
+* Google Gemini / Imagen
+* Pollinations.ai (Free)
+* Custom Stable Diffusion Endpoint (A1111 Compatible)
+
+### Art Styles
+
+* Dark Fantasy
+* High Fantasy
+* Oil Painting
+* Realistic
+* Anime
+* Pixel Art
+* 3D Miniature (Painted)
+* 3D Miniature (Grey Resin)
+
+### Generate Art For
+
+* Characters
+* NPCs
+* Items
+* Scenes
+* Monsters
+* Buildings
+* Locations
+
+### Gallery System
+
+* IndexedDB storage
+* Persistent image library
+* Reassign images anywhere
+* Individual downloads
+
+---
+
+# Save & Load
+
+Keep your adventures forever.
+
+### Campaign Slots
+
+Store multiple campaigns locally.
+
+### Auto Save
+
+Automatically saves:
+
+* Character changes
+* Story progression
+* Inventory updates
+* Quest updates
+
+### Import / Export
+
+#### Campaign Export
+
+* JSON export
+* Full campaign state
+
+#### Campaign Import
+
+* Restore from exported JSON
+
+#### Chronicle Export
+
+Export the entire adventure as Markdown for:
+
+* Sharing
+* Archiving
+* Publishing
+
+---
+
+# Character Import & Export
+
+### Export Character
+
+Creates a Markdown character sheet containing:
+
+* Stats
+* Skills
+* Saves
+* Equipment
+* Features
+* Languages
+* Personality
+* Campaign information
+* Opening hook
+
+Includes embedded JSON for perfect re-importing.
+
+### Import Character
+
+Restore:
+
+* Stats
+* Equipment
+* Background
+* Campaign setup
+* Character details
+
+with complete fidelity.
+
+---
+
+# Technical Details
+
+### Architecture
+
+* Single self-contained HTML file
+* Zero dependencies
+* Approximately 1,700 lines
+
+### Storage
+
+* LocalStorage
+* IndexedDB
+
+### Compatibility
+
+* Modern desktop browsers
+* Mobile browsers
+* Offline support
+
+### No Server Required
+
+* No installation
+* No accounts
+* No subscriptions
+* No backend
+
+---
+
+# Why Embered Tales?
+
+Embered Tales combines:
+
+* Solo tabletop RPG gameplay
+* D&D 5e mechanics
+* AI-powered storytelling
+* Offline accessibility
+* Persistent campaign management
+* Character, quest, NPC, combat, and world tracking
+
+All inside a single browser file.
+
+---
+
+## License
+
+MIT
+Open the file, optionally add your preferred AI provider API key, and begin your adventure.
